@@ -1,0 +1,38 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "JWT_SECRET",
+      "description": "سر توقيع جلسات الخادم. وُلّدت قيمة تطوير تلقائيًا؛ استبدلها بقيمة إنتاج عند النشر.",
+      "requiredAtBoot": true,
+      "generatedForDevelopment": true
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "description": "مفتاح OpenAI الرسمي (اختياري): https://platform.openai.com/api-keys",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "description": "مفتاح Anthropic الرسمي (اختياري): https://console.anthropic.com/settings/keys",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "TAVILY_API_KEY",
+      "description": "مفتاح Tavily لتفعيل البحث الحي (اختياري): https://app.tavily.com",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "description": "مفتاح Stripe السري في وضع الاختبار (اختياري): https://dashboard.stripe.com/test/apikeys",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "description": "سر webhook لـ Stripe (اختياري) بعد إعداد نقطة النهاية.",
+      "requiredAtBoot": false
+    }
+  ]
+}
